@@ -1,0 +1,24 @@
+services:
+  eureka-server:
+    build: ./eureka-server
+    ports: ["8761:8761"]
+  auth-service:
+    build: ./auth-service
+    depends_on: [eureka-server]
+    ports: ["8081:8081"]
+  book-service:
+    build: ./book-service
+    depends_on: [eureka-server]
+    ports: ["8082:8082"]
+  borrow-service:
+    build: ./borrow-service
+    depends_on: [eureka-server, book-service, fine-service]
+    ports: ["8083:8083"]
+  fine-service:
+    build: ./fine-service
+    depends_on: [eureka-server]
+    ports: ["8084:8084"]
+  api-gateway:
+    build: ./api-gateway
+    depends_on: [eureka-server, auth-service, book-service, borrow-service, fine-service]
+    ports: ["8080:8080"]
