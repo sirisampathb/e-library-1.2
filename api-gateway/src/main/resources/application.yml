@@ -1,0 +1,33 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+        - id: books
+          uri: lb://book-service
+          predicates:
+            - Path=/api/books/**
+        - id: borrow
+          uri: lb://borrow-service
+          predicates:
+            - Path=/api/borrow/**
+        - id: fine
+          uri: lb://fine-service
+          predicates:
+            - Path=/api/fines/**
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

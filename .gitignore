@@ -1,0 +1,14 @@
+.metadata/
+target/
+.settings/
+.classpath
+.project
+.idea/
+.vscode/
+*.class
+*.log
+*.jar
+*.mv.db
+*.trace.db
+.env
+.env.*
